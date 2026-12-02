@@ -9,8 +9,9 @@
 
 ## 入れ方
 
-Chromeウェブストアで公開する準備をしています。
-公開までは、次の手順でソースから読み込みます。
+[Chromeウェブストア](https://chromewebstore.google.com/detail/select-mosaic/cmaeggbcjclalkmpoccbcgikogjofall)で「Chrome に追加」を押します。
+
+開発するときは、次の手順でソースから読み込みます。
 
 1. このリポジトリをcloneします。
 2. `chrome://extensions`を開きます。Arcでは`arc://extensions`です。

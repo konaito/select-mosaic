@@ -36,7 +36,6 @@
   .cta { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
   .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px; }
   .btn.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
-  .btn.pending { background: #f3f4f6; color: var(--mute); border-color: var(--line); cursor: default; }
   .btn small { font-weight: 400; font-size: 12px; }
 
   /* デモ */
@@ -126,7 +125,7 @@
     <h1 data-k="h1" data-html></h1>
     <p data-k="sub"></p>
     <div class="cta">
-      <span class="btn pending" data-k="store" data-html></span>
+      <a class="btn primary" href="https://chromewebstore.google.com/detail/select-mosaic/cmaeggbcjclalkmpoccbcgikogjofall" data-k="store"></a>
       <a class="btn" href="https://github.com/konaito/select-mosaic" data-k="source"></a>
     </div>
 
@@ -225,7 +224,7 @@ const T = {
       <div class="msg ai"><span class="took">6分14秒</span>修正しました。ceo@example.jp は @ だけ残して、それ以外をモザイクにしています。</div>
       <div class="msg me">ceo も隠してよ。言ったこと忘れないで</div>`,
     sAfter: '画像1枚に、何往復もかかります。選択モザイクなら、隠したい文字をドラッグするだけです。登録した文字は、次のページでも同じようにぼかせます。',
-    store: 'Chrome ウェブストア <small>審査中</small>',
+    store: 'Chrome ウェブストアで追加',
     source: 'ソースコード',
     hint: { text: 'カードの中の文字をドラッグして選んでください', element: 'カードの中の行をクリックしてください。もう一度で外れます', words: '登録した文字は、カードの中で見つかった場所がすべてぼけます' },
     mText: '文字', mElement: '要素', mWords: '登録した文字', reset: '元に戻す', add: '追加', wordPh: 'ぼかしたい文字',
@@ -245,8 +244,8 @@ const T = {
     p1h: 'データを集めない', p1p: '登録した文字はブラウザの中にだけ保存します。アクセス解析も広告もありません。',
     p2h: '全サイトの権限を求めない', p2p: 'ポップアップか右クリックを使ったタブにだけ入ります。権限は <code>activeTab</code>、<code>scripting</code>、<code>storage</code>、<code>contextMenus</code> の4つです。',
     p3h: 'コードを公開', p3p: 'ソースは <a href="https://github.com/konaito/select-mosaic">GitHub</a> に MIT ライセンスで公開しています。<a href="privacy.html">プライバシーポリシー</a>',
-    iTitle: '入れ方', iLead: 'Chrome ウェブストアで審査中です。公開までは、ソースから読み込めます。',
-    iSteps: '<li><a href="https://github.com/konaito/select-mosaic">リポジトリ</a>を clone します。</li><li><code>chrome://extensions</code> を開き、デベロッパーモードをオンにします。</li><li>「パッケージ化されていない拡張機能を読み込む」で clone したフォルダを選びます。</li>',
+    iTitle: '入れ方', iLead: 'Chrome ウェブストアから追加します。',
+    iSteps: '<li><a href="https://chromewebstore.google.com/detail/select-mosaic/cmaeggbcjclalkmpoccbcgikogjofall">Chrome ウェブストアのページ</a>を開きます。</li><li>「Chrome に追加」を押します。</li><li>確認の画面で追加を選びます。</li>',
     lTitle: 'できないこと',
     lList: '<li>ページを開いた直後は、ぼける前の文字が一瞬表示されます。表示される前にぼかす機能は <a href="https://github.com/konaito/select-mosaic/issues/3">#3</a> で進めています。</li><li>ページを更新すると、ぼかしは消えます。もう一度ポップアップを開くと、登録した文字に当たります。</li><li><code>chrome://</code> のページ、Chrome ウェブストア、iframe の中では使えません。</li><li>ぼかしは表示を変えるだけです。ページの元の文字はそのまま残ります。</li>',
     privacyLink: 'プライバシーポリシー', issues: '不具合の報告',
@@ -255,7 +254,7 @@ const T = {
     name: 'Select Mosaic',
     h1: 'Blur only what you <span class="b">don\'t want on screen.</span>',
     sub: 'A Chrome extension that blurs text you select, elements you click, and words you save, right on the page. Use it before screenshots, screen sharing, and streams.',
-    store: 'Chrome Web Store <small>in review</small>',
+    store: 'Add from Chrome Web Store',
     source: 'Source code',
     hint: { text: 'Drag to select text inside the card', element: 'Click a row inside the card. Click again to remove', words: 'Saved words are blurred wherever they appear in the card' },
     mText: 'Text', mElement: 'Element', mWords: 'Saved words', reset: 'Reset', add: 'Add', wordPh: 'Text to blur',
@@ -275,8 +274,8 @@ const T = {
     p1h: 'No data collection', p1p: 'Saved words are stored only in your browser. No analytics, no ads.',
     p2h: 'No access to all sites', p2p: 'It runs only on the tab where you open the popup or use the right-click menu. Permissions: <code>activeTab</code>, <code>scripting</code>, <code>storage</code>, <code>contextMenus</code>.',
     p3h: 'Open source', p3p: 'The source is on <a href="https://github.com/konaito/select-mosaic">GitHub</a> under the MIT license. <a href="privacy.html">Privacy policy</a>',
-    iTitle: 'Install', iLead: 'The extension is in review on the Chrome Web Store. Until then, load it from source.',
-    iSteps: '<li>Clone the <a href="https://github.com/konaito/select-mosaic">repository</a>.</li><li>Open <code>chrome://extensions</code> and turn on Developer mode.</li><li>Click "Load unpacked" and choose the cloned folder.</li>',
+    iTitle: 'Install', iLead: 'Add the extension from the Chrome Web Store.',
+    iSteps: '<li>Open the <a href="https://chromewebstore.google.com/detail/select-mosaic/cmaeggbcjclalkmpoccbcgikogjofall">Chrome Web Store page</a>.</li><li>Click "Add to Chrome".</li><li>Confirm in the dialog that opens.</li>',
     lTitle: 'Limitations',
     lList: '<li>Right after a page loads, text can appear for a moment before it is blurred. Blurring before display is tracked in <a href="https://github.com/konaito/select-mosaic/issues/3">#3</a>.</li><li>Reloading the page removes the blur. Open the popup again to re-apply saved words.</li><li>Does not work on <code>chrome://</code> pages, the Chrome Web Store, or inside iframes.</li><li>Blur only changes how the page looks. The original text stays in the page.</li>',
     privacyLink: 'Privacy policy', issues: 'Report an issue',

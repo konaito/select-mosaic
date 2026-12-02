@@ -8,7 +8,9 @@ A Chrome extension that blurs text you select, elements you click, and words you
 
 ## Install
 
-The extension is being prepared for the Chrome Web Store. Until then, load it from source:
+Install it from the [Chrome Web Store](https://chromewebstore.google.com/detail/select-mosaic/cmaeggbcjclalkmpoccbcgikogjofall) by clicking "Add to Chrome".
+
+To develop it, load it from source:
 
 1. Clone this repository.
 2. Open `chrome://extensions` (in Arc, `arc://extensions`).
