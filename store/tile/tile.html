@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><style>
+body{margin:0;width:440px;height:280px;display:flex;align-items:center;gap:22px;padding:0 34px;box-sizing:border-box;
+background:linear-gradient(135deg,#eef2ff,#f8fafc);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;color:#111827}
+img{width:116px;height:116px}
+h1{margin:0 0 8px;font-size:30px;line-height:1.15}
+p{margin:0;font-size:15px;color:#4b5563;line-height:1.5}
+.chip{display:inline-block;margin-top:12px;padding:4px 10px;border-radius:6px;background:#fff;border:1px solid #e5e7eb;font-size:14px;color:#374151}.chip span{filter:blur(3px)}
+</style>
+<img src="../../icons/icon128.png">
+<div><h1 id="h"></h1><p id="p"></p><div class="chip">taro<span>.yamada@example.com</span></div></div>
+<script>
+const ja=location.hash.includes('ja');
+h.textContent=ja?'選択モザイク':'Select Mosaic';
+p.innerHTML=ja?'選んだ文字を、その場でぼかす。<br>スクショ前の個人情報隠しに。':'Blur the text you select.<br>Hide personal info before screenshots.';
+</script>
