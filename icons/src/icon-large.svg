@@ -1,0 +1,19 @@
+<!-- 48px と 128px 用。絵は 16..112 の 96×96 に収め、周りの 16px は透明。色は小さい版と同じ3色。 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <clipPath id="cells"><rect x="22" y="22" width="84" height="84" rx="8"/></clipPath>
+  </defs>
+  <rect x="16" y="16" width="96" height="96" rx="14" fill="#3b82f6"/>
+  <g clip-path="url(#cells)">
+    <g fill="#bfdbfe">
+      <rect x="22" y="22" width="28" height="28"/>
+      <rect x="78" y="22" width="28" height="28"/>
+      <rect x="50" y="50" width="28" height="28"/>
+    </g>
+    <g fill="#1d4ed8">
+      <rect x="50" y="22" width="28" height="28"/>
+      <rect x="22" y="78" width="28" height="28"/>
+      <rect x="78" y="78" width="28" height="28"/>
+    </g>
+  </g>
+</svg>
