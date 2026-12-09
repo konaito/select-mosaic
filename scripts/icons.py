@@ -30,6 +30,8 @@ LARGE = SRC / "icon-large.svg"
 SIZES = {16: SMALL, 32: SMALL, 48: LARGE, 128: LARGE}
 DOCS_ASSETS = (32, 128)  # docs/assets に同じものを置くサイズ
 BACKGROUNDS = {"white": (255, 255, 255, 255), "dark": (32, 33, 36, 255)}  # #202124
+# コントラスト比だけを測る背景。chrome-dark は Chrome 159 のダークのツールバーを撮った画素の色
+CONTRAST_BGS = {**{k: v[:3] for k, v in BACKGROUNDS.items()}, "chrome-dark": (54, 56, 63)}
 
 
 def render(svg: Path, size: int) -> Image.Image:
@@ -73,8 +75,8 @@ def measure() -> None:
     im = Image.open(ROOT / "icons" / "icon16.png").convert("RGBA")
     x0, y0, x1, _ = im.getchannel("A").getbbox()
     edge = im.getpixel(((x0 + x1) // 2, y0))[:3]
-    for name, bg in BACKGROUNDS.items():
-        print(f"輪郭 #{'%02x%02x%02x' % edge} と {name} #{'%02x%02x%02x' % bg[:3]} のコントラスト比: {contrast(edge, bg[:3]):.2f}")
+    for name, bg in CONTRAST_BGS.items():
+        print(f"輪郭 #{'%02x%02x%02x' % edge} と {name} #{'%02x%02x%02x' % bg} のコントラスト比: {contrast(edge, bg):.2f}")
 
 
 def luminance(rgb: tuple[int, int, int]) -> float:
